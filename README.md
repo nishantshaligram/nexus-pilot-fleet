@@ -1,5 +1,7 @@
 # NexusPilot: Fleet 🛸⚡
 
+[![Verified by M8ven](https://m8ven.ai/badge/mcp/nishantshaligram/nexus-pilot-fleet)](https://m8ven.ai/mcp/nishantshaligram/nexus-pilot-fleet?s=readme)
+
 **Distributed Multi-Agent Swarm Orchestrator, Git Worktree Multiplexer & DAG Pipeline Engine for Google Antigravity**  
 *Part of the NexusPilot Autonomous Agent Suite*
 
@@ -100,6 +102,19 @@ install-fleet.bat -Target "Antigravity, Cursor"
 ```
 
 ---
+
+
+### Codex
+
+Add the MCP server to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.nexus-pilot-fleet]
+command = "npx"
+args = ["-y", "nexus-pilot-fleet", "serve"]
+```
+
+Then restart Codex and ask it to list the nexus-pilot-fleet tools to verify the connection.
 
 ## 🔧 Exposed MCP Tools Catalog
 
