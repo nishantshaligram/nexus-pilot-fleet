@@ -37,6 +37,23 @@ worktree_manager = GitWorktreeManager()
 merge_arbitrator = MergeArbitrator()
 review_protocol = ReviewProtocol(db)
 
+try:
+    from mcp.types import ToolAnnotations
+except ImportError:  # pragma: no cover - older SDKs
+    ToolAnnotations = None
+
+
+def _annotations(read_only, destructive, idempotent, open_world):
+    """Build MCP tool annotations when the SDK supports them."""
+    if ToolAnnotations is None:
+        return None
+    return ToolAnnotations(
+        readOnlyHint=read_only,
+        destructiveHint=destructive,
+        idempotentHint=idempotent,
+        openWorldHint=open_world,
+    )
+
 server = MCPServer("nexus-pilot-fleet")
 
 
@@ -44,7 +61,7 @@ server = MCPServer("nexus-pilot-fleet")
 # Pillar 1: Mission & DAG Orchestration Tools
 # ==============================================================================
 
-@server.tool()
+@server.tool(annotations=_annotations(False, False, False, False))
 def create_mission(
     goal: str,
     base_branch: str = "main",
@@ -66,7 +83,7 @@ def create_mission(
     }
 
 
-@server.tool()
+@server.tool(annotations=_annotations(False, False, False, False))
 def decompose_goal(
     mission_id: str,
     goal: Optional[str] = None
@@ -100,7 +117,7 @@ def decompose_goal(
     }
 
 
-@server.tool()
+@server.tool(annotations=_annotations(False, True, False, True))
 def dispatch_ready_tasks(mission_id: str) -> dict:
     """
     Scans the DAG for PENDING tasks whose dependencies are satisfied, provisions
@@ -149,7 +166,7 @@ def dispatch_ready_tasks(mission_id: str) -> dict:
     }
 
 
-@server.tool()
+@server.tool(annotations=_annotations(True, False, True, False))
 def get_mission_status(mission_id: str) -> dict:
     """
     Returns real-time mission status, DAG completion %, squad roster, and blackboard facts.
@@ -180,7 +197,7 @@ def get_mission_status(mission_id: str) -> dict:
 # Pillar 2: Two-Key Consensus Protocol Tools
 # ==============================================================================
 
-@server.tool()
+@server.tool(annotations=_annotations(False, False, False, False))
 def submit_task_for_review(
     task_id: str,
     worker_id: str,
@@ -193,7 +210,7 @@ def submit_task_for_review(
     return review_protocol.submit_draft(task_id, worker_id, summary)
 
 
-@server.tool()
+@server.tool(annotations=_annotations(False, False, False, False))
 def approve_review_key1(
     task_id: str,
     reviewer_id: str = "worker-reviewer",
@@ -206,7 +223,7 @@ def approve_review_key1(
     return review_protocol.sign_off_key1_architecture(task_id, reviewer_id, notes)
 
 
-@server.tool()
+@server.tool(annotations=_annotations(False, True, False, True))
 def verify_tests_key2(
     task_id: str,
     verifier_id: str = "worker-verifier",
@@ -219,7 +236,7 @@ def verify_tests_key2(
     return review_protocol.sign_off_key2_tests(task_id, verifier_id, test_summary)
 
 
-@server.tool()
+@server.tool(annotations=_annotations(False, False, False, False))
 def request_task_revisions(
     task_id: str,
     reviewer_id: str,
@@ -235,7 +252,7 @@ def request_task_revisions(
 # Pillar 3: Worktree Management & Merge Arbitration
 # ==============================================================================
 
-@server.tool()
+@server.tool(annotations=_annotations(False, True, False, True))
 def merge_task_worktree(
     mission_id: str,
     task_id: str
@@ -282,7 +299,7 @@ def merge_task_worktree(
 # Pillar 4: Shared Blackboard Tools
 # ==============================================================================
 
-@server.tool()
+@server.tool(annotations=_annotations(False, False, False, False))
 def broadcast_to_blackboard(
     mission_id: str,
     topic: str,
@@ -306,7 +323,7 @@ def broadcast_to_blackboard(
     }
 
 
-@server.tool()
+@server.tool(annotations=_annotations(True, False, True, False))
 def query_blackboard(
     mission_id: str,
     topic: Optional[str] = None
@@ -321,7 +338,7 @@ def query_blackboard(
 # Pillar 5: Health & Diagnostic Tools
 # ==============================================================================
 
-@server.tool()
+@server.tool(annotations=_annotations(True, False, True, False))
 def check_fleet_health() -> dict:
     """
     Verifies Fleet swarm orchestrator, Git worktree availability, and database state.
