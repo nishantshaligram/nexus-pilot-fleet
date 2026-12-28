@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-29
+
+### Added
+- MCP tool annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) on all 12 tools.
+
+### Fixed
+- SQLite connections are now closed explicitly, fixing Windows CI failures from locked database files during test cleanup.
+
+
+
 ### Added
 - M8ven Verified Publisher badge in README.
 - Codex MCP configuration snippet in README.
