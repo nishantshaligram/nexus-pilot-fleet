@@ -1,6 +1,6 @@
 {
   "name": "nexus-pilot-fleet",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Distributed Multi-Agent Swarm Orchestrator, Git Worktree Multiplexer & DAG Pipeline Engine for AI Coding Agents",
   "type": "module",
   "main": "./src/index.js",
