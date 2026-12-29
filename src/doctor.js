@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { findPythonExecutable, probePython } from './server-runner.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -40,18 +41,11 @@ export function runDoctor() {
   }
 
   // 3. Python Environment
-  let pythonCmd = 'python';
-  try {
-    const pyVer = execSync('python --version', { encoding: 'utf-8', stdio: ['pipe', 'pipe', 'ignore'] }).trim();
-    console.log(`\x1b[32m[✓]\x1b[0m Python: ${pyVer}`);
-  } catch {
-    try {
-      const pyVer = execSync('py --version', { encoding: 'utf-8', stdio: ['pipe', 'pipe', 'ignore'] }).trim();
-      pythonCmd = 'py';
-      console.log(`\x1b[32m[✓]\x1b[0m Python (via py launcher): ${pyVer}`);
-    } catch {
-      console.log('\x1b[31m[✗]\x1b[0m Python 3.10+ not found on PATH! Please install Python from https://python.org');
-    }
+  const pythonCmd = findPythonExecutable();
+  if (pythonCmd) {
+    console.log(`\x1b[32m[✓]\x1b[0m Python: ${probePython(pythonCmd).version} (via '${pythonCmd}')`);
+  } else {
+    console.log('\x1b[31m[✗]\x1b[0m Python 3.10+ not found on PATH! Please install Python from https://python.org or set NEXUSPILOT_PYTHON.');
   }
 
   // 4. Core Python Dependencies
