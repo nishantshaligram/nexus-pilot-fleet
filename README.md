@@ -1,6 +1,7 @@
 # NexusPilot: Fleet 🛸⚡
 
 [![Verified by M8ven](https://m8ven.ai/badge/mcp/nishantshaligram/nexus-pilot-fleet)](https://m8ven.ai/mcp/nishantshaligram/nexus-pilot-fleet?s=readme)
+[![Glama](https://glama.ai/mcp/servers/nishantshaligram/nexus-pilot-fleet/badges/score.svg)](https://glama.ai/mcp/servers/nishantshaligram/nexus-pilot-fleet)
 
 **Distributed Multi-Agent Swarm Orchestrator, Git Worktree Multiplexer & DAG Pipeline Engine for Google Antigravity**  
 *Part of the NexusPilot Autonomous Agent Suite*
