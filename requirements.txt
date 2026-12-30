@@ -1,3 +1,4 @@
-# NexusPilot Fleet requires standard library Python (3.10+) with zero required external dependencies.
-# Optional enhancements:
-pytest>=7.0.0
+# NexusPilot Fleet runtime dependencies (Python 3.10+).
+# Auto-installed into a cached virtualenv on first run unless
+# NEXUSPILOT_NO_AUTO_INSTALL=1 is set.
+mcp>=1.2.0
