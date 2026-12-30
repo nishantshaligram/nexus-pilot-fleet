@@ -1,6 +1,6 @@
 {
   "name": "nexus-pilot-fleet",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "mcpName": "io.github.nishantshaligram/nexus-pilot-fleet",
   "description": "Distributed Multi-Agent Swarm Orchestrator, Git Worktree Multiplexer & DAG Pipeline Engine for AI Coding Agents",
   "type": "module",
