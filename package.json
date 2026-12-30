@@ -18,7 +18,8 @@
     "plugin.json",
     "mcp_config.json",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "requirements.txt"
   ],
   "scripts": {
     "start": "node ./bin/nexus-pilot-fleet.js",
